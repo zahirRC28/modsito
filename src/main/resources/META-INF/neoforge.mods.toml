@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "brocreeper"
+version = "1.0.0"
+displayName = "Bro Creeper"
+description = '''Cada vez que alguien dice "bro" en el chat de voz, aparece un creeper.'''
+
+[[dependencies.brocreeper]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.brocreeper]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.brocreeper]]
+modId = "voicechat"
+type = "required"
+versionRange = "[2.5,)"
+ordering = "AFTER"
+side = "BOTH"

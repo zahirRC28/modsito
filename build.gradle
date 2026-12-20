@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = 'com.brocreeper'
+base { archivesName = 'brocreeper' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven { name = 'henkelmax'; url = 'https://maven.maxhenkel.de/repository/public' }
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "brocreeper" { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // API del Simple Voice Chat (solo para compilar; el mod real lo pone el servidor)
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+
+    // Vosk = reconocimiento de voz offline. Se mete dentro de nuestro jar (Jar-in-Jar).
+    // transitive=false porque Minecraft ya trae JNA y no queremos duplicarlo.
+    compileOnly "net.java.dev.jna:jna:5.14.0"
+    jarJar(implementation("com.alphacephei:vosk")) {
+        transitive = false
+        version { strictly '[0.3.45,0.4)'; prefer '0.3.45' }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
